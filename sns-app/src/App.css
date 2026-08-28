@@ -1,0 +1,384 @@
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  color: #5b6472;
+  font-size: 0.95rem;
+}
+
+.division-tabs,
+.view-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.division-tabs button,
+.view-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid #dfe2e8;
+  background: #fff;
+  font-weight: 500;
+  color: #444;
+}
+
+.division-tabs button.active,
+.view-tabs button.active {
+  border-color: #333;
+  background: #1f2430;
+  color: #fff;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button.primary {
+  background: #2f6fed;
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+button.danger {
+  background: #fdeeee;
+  color: #c62828;
+  border: 1px solid #f3c8c8;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Kanban board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(200px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.column {
+  background: #eceef2;
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 200px;
+}
+
+.column-header {
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  color: #333;
+}
+
+.count {
+  color: #888;
+  font-weight: 400;
+}
+
+.column-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.post-card {
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e1e3e8;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+}
+
+.post-card .dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.platform-badge {
+  font-size: 0.7rem;
+  color: #2f6fed;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.post-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding-right: 16px;
+}
+
+.post-date {
+  font-size: 0.78rem;
+  color: #777;
+}
+
+.empty {
+  color: #999;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 10px 0;
+}
+
+/* Calendar */
+.calendar {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.calendar-header button {
+  border: 1px solid #dfe2e8;
+  background: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.calendar-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.weekday-row .weekday {
+  text-align: center;
+  font-weight: 600;
+  color: #777;
+  padding-bottom: 4px;
+}
+
+.day-cell {
+  min-height: 90px;
+  background: #f7f8fa;
+  border-radius: 6px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.day-cell.today {
+  outline: 2px solid #2f6fed;
+}
+
+.day-number {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.day-post {
+  text-align: left;
+  font-size: 0.75rem;
+  background: #fff;
+  border: none;
+  border-left: 3px solid #999;
+  padding: 3px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Templates */
+.templates-toolbar {
+  margin-bottom: 14px;
+}
+
+.template-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.template-card {
+  background: #fff;
+  border: 1px solid #e1e3e8;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.template-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.division-name {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: #888;
+}
+
+.template-caption {
+  white-space: pre-wrap;
+  font-family: inherit;
+  margin: 0;
+  font-size: 0.88rem;
+  color: #333;
+}
+
+.template-hashtags {
+  color: #2f6fed;
+  font-size: 0.85rem;
+}
+
+.template-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.template-actions button {
+  border: 1px solid #dfe2e8;
+  background: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.modal input,
+.modal select,
+.modal textarea {
+  border: 1px solid #d7dae0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-weight: 400;
+  color: #1f2430;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #f7f8fa;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.checklist-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.checklist-item {
+  flex-direction: row !important;
+  align-items: center;
+  font-weight: 400 !important;
+  gap: 8px !important;
+}
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.modal-actions button {
+  border: 1px solid #dfe2e8;
+  background: #fff;
+  border-radius: 8px;
+  padding: 9px 16px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+  }
+}
