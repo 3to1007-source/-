@@ -7,7 +7,14 @@ const STORAGE_KEY = 'sns-app-data-v1';
 function loadInitialData(): AppData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as AppData;
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<AppData>;
+      return {
+        posts: parsed.posts ?? [],
+        templates: parsed.templates ?? [],
+        accounts: parsed.accounts ?? createSeedData().accounts,
+      };
+    }
   } catch {
     // ignore corrupt storage and fall back to seed data
   }

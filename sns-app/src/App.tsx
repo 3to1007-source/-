@@ -7,9 +7,17 @@ import KanbanBoard from './components/KanbanBoard';
 import CalendarView from './components/CalendarView';
 import TemplateLibrary from './components/TemplateLibrary';
 import PostEditor from './components/PostEditor';
+import AccountManager, { accountBadges } from './components/AccountManager';
 import { newId } from './utils';
 
-type ViewMode = 'board' | 'calendar' | 'templates';
+type ViewMode = 'board' | 'calendar' | 'templates' | 'accounts';
+
+const VIEW_LABELS: Record<ViewMode, string> = {
+  board: 'カンバン',
+  calendar: 'カレンダー',
+  templates: 'テンプレート',
+  accounts: 'アカウント',
+};
 
 export default function App() {
   const [data, updateData] = useAppData();
@@ -86,20 +94,19 @@ export default function App() {
         ))}
       </nav>
 
+      {activeDivision !== 'all' && accountBadges(data.accounts, activeDivision)}
+
+      <nav className="bottom-nav">
+        {(Object.keys(VIEW_LABELS) as ViewMode[]).map((mode) => (
+          <button key={mode} className={view === mode ? 'active' : ''} onClick={() => setView(mode)}>
+            {VIEW_LABELS[mode]}
+          </button>
+        ))}
+      </nav>
+
       <div className="toolbar">
-        <div className="view-tabs">
-          <button className={view === 'board' ? 'active' : ''} onClick={() => setView('board')}>
-            カンバン
-          </button>
-          <button className={view === 'calendar' ? 'active' : ''} onClick={() => setView('calendar')}>
-            カレンダー
-          </button>
-          <button className={view === 'templates' ? 'active' : ''} onClick={() => setView('templates')}>
-            テンプレート
-          </button>
-        </div>
-        {view !== 'templates' && (
-          <button className="primary" onClick={addPost}>
+        {(view === 'board' || view === 'calendar') && (
+          <button className="primary fab" onClick={addPost}>
             + 投稿アイデアを追加
           </button>
         )}
@@ -129,6 +136,24 @@ export default function App() {
                 }
                 const others = prev.templates.filter((t) => t.divisionId !== activeDivision);
                 return { ...prev, templates: [...others, ...templates] };
+              });
+            }}
+          />
+        )}
+        {view === 'accounts' && (
+          <AccountManager
+            accounts={
+              activeDivision === 'all'
+                ? data.accounts
+                : data.accounts.filter((a) => a.divisionId === activeDivision)
+            }
+            onChange={(accounts) => {
+              updateData((prev) => {
+                if (activeDivision === 'all') {
+                  return { ...prev, accounts };
+                }
+                const others = prev.accounts.filter((a) => a.divisionId !== activeDivision);
+                return { ...prev, accounts: [...others, ...accounts] };
               });
             }}
           />

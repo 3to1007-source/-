@@ -41,7 +41,17 @@ export interface Template {
   hashtags: string;
 }
 
+export interface SocialAccount {
+  id: string;
+  divisionId: string;
+  platform: Platform;
+  handle: string;
+  url: string;
+  connected: boolean;
+}
+
 export interface AppData {
   posts: Post[];
   templates: Template[];
+  accounts: SocialAccount[];
 }

@@ -1,4 +1,5 @@
-import type { AppData, Post, Template } from './types';
+import type { AppData, Post, SocialAccount, Template } from './types';
+import { DIVISIONS } from './divisions';
 
 let counter = 0;
 function id(prefix: string): string {
@@ -120,6 +121,25 @@ const templates: Template[] = [
   },
 ];
 
+const accounts: SocialAccount[] = DIVISIONS.flatMap((division) => [
+  {
+    id: id('acc'),
+    divisionId: division.id,
+    platform: 'Instagram' as const,
+    handle: '',
+    url: '',
+    connected: false,
+  },
+  {
+    id: id('acc'),
+    divisionId: division.id,
+    platform: 'YouTube' as const,
+    handle: '',
+    url: '',
+    connected: false,
+  },
+]);
+
 export function createSeedData(): AppData {
-  return { posts, templates };
+  return { posts, templates, accounts };
 }
