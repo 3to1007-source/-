@@ -12,7 +12,9 @@
 
 社内の既存システム(B型就労支援システム・お弁当管理システム)との連携は次フェーズで対応予定です。
 
-## セットアップ
+## セットアップ(ローカル)
+
+PostgreSQLのデータベースを用意した上で、以下を実行してください。
 
 ```bash
 npm install
@@ -22,15 +24,23 @@ npm run dev
 
 `.env.example` を `.env` にコピーし、以下を設定してください。
 
+- `DATABASE_URL`: PostgreSQLの接続文字列
 - `AUTH_SECRET`: セッション署名用シークレット(`openssl rand -hex 32`)
 - `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` / `NEXT_PUBLIC_VAPID_PUBLIC_KEY`: Web Push用鍵(`npx web-push generate-vapid-keys`)
 - `CRON_SECRET`: リマインダー送信バッチ(`/api/push/send-reminders`)の認証用シークレット
 - `ANTHROPIC_API_KEY`(任意): 会議資料のAI要約を有効にする場合に設定
 
+## Vercelへのデプロイ
+
+1. Vercelダッシュボードで「Add New Project」からこのGitHubリポジトリをImport(ブランチは `claude/internal-knowledge-schedule-app-68z6gq` を選択、Next.jsとして自動検出されます)
+2. 「Storage」タブから **Vercel Postgres**(または Neon 等)を作成してプロジェクトに接続すると `DATABASE_URL` が自動で環境変数に設定されます
+3. 上記の `AUTH_SECRET` / `VAPID_*` / `CRON_SECRET` をVercelの環境変数に追加(`CRON_SECRET` を設定すると `vercel.json` のCronから自動でBearer認証されます)
+4. Deploy実行。ビルド時に `prisma migrate deploy` が自動で走り、テーブルが作成されます(`package.json` の `build` スクリプト参照)
+
 ## 技術構成
 
 - Next.js (App Router) + TypeScript + Tailwind CSS
-- Prisma + SQLite(`better-sqlite3` アダプター)
+- Prisma + PostgreSQL(`pg` アダプター。Vercel Postgres / Neon 等の想定)
 - 認証: JWT (jose) を用いたhttpOnly Cookieセッション
 - 通知: Web Push (`web-push`) + Service Worker
 - リマインダー送信は `vercel.json` の Cron 設定で15分毎に `/api/push/send-reminders` を呼び出す想定
